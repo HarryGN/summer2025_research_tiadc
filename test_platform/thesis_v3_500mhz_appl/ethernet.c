@@ -1,3 +1,7 @@
+/*
+ * Original Author: (project team)
+ * Modified by: Haoran Guan — removed 70+ lines of dead/commented-out code
+ */
 #include "ethernet.h"
 #include "lwip/pbuf.h"
 #include "ad9695_api.h"
@@ -169,75 +173,5 @@ void udp_update()
 }
 
 
-
-// int main(void)
-// {
-//     //declare crucial ip addr and pcb struct
-//     ip_addr_t ipaddr, netmask, gw;
-//     struct udp_pcb *pcb; //Protcal Control Block
-
-//     //Enable caches for performance
-//     //Reduce memory latency significantly
-//     //Extremely important for high speed networking 
-//     Xil_ICacheEnable();
-//     Xil_DCacheEnable();
-//     xil_printf("I/D Cache initalized\n");
-
-//     //1. initialize lwIP stack
-//     xil_printf("lwIP Initializing\n");
-//     lwip_init();
-
-//     //2. Set up static IP addr
-//     xil_printf("Setting static IP / netmask / Gateway\n");
-//     IP4_ADDR(&ipaddr, IP_ADDR0, IP_ADDR1, IP_ADDR2, IP_ADDR3);
-//     IP4_ADDR(&netmask, NETMASK0, NETMASK1, NETMASK2, NETMASK3);
-//     IP4_ADDR(&gw,      GW_ADDR0, GW_ADDR1, GW_ADDR2, GW_ADDR3);
-
-//     //3. Add network interface
-//     if(!xemac_add(&server_netif, &ipaddr, &netmask, &gw, mac_address, XPAR_GEM0_BASEADDR)) //GEM -> Gigabit Ethernet Module
-//     {
-//         xil_printf("Error registering netif\n");
-//         return 1;
-//     }
-
-//     netif_set_default(&server_netif); //Making this interface as the system's default route and bring it online
-//     netif_set_up(&server_netif);
-
-//     xil_printf("IP: %d.%d.%d.%d\r\n", IP_ADDR0, IP_ADDR1, IP_ADDR2, IP_ADDR3);
-//     xil_printf("GATEWAY: %d.%d.%d.%d\r\n", GW_ADDR0, GW_ADDR1, GW_ADDR2, GW_ADDR3);
-
-//     //4. Initialize udp PCB and connect the block to server port
-//     pcb = udp_new();
-//     if (udp_bind(pcb, IPADDR_ANY, SERVER_PORT) != ERR_OK) 
-//     {     //IPADDR_ANY is equivalent to 0.0.0.0, that is any ip addr. udp will be bind to any ip addr
-//         xil_printf("udp bind fails\n");
-//         return 1;       
-//     }
-
-//     xil_printf("udp bind successful\n");
-
-//     pcb = udp_listen(pcb);// -> register this pcb instance in the listen PCB list
-//     udp_accept(pcb, accept_CallBack);
-//     //register the callback function pointer into the listen PCB. Whenever there is a new connection, client PCB will be updated
-//     xil_printf("Listening the port %d \n", SERVER_PORT);
-
-//     while(1){
-//         //Polling lwIP and send data when connection exists
-//         xemacif_input(&server_netif); //Handle incoming & outgoing packets
-//          /* Search for active connections (done in callback function)*/
-
-//         //Sending Payload
-//         if (client_pcb && client_pcb->state == ESTABLISHED) {
-//             /* Repeatedly send our payload */
-//             udp_write(client_pcb, payload, sizeof(payload)-1, udp_WRITE_FLAG_COPY);  /* copy payload :contentReference[oaicite:3]{index=3} */
-//             udp_output(client_pcb);  /* push it out */
-//             xil_printf("Sent payload to client\r\n");
-
-//             /* Simple delay loop */
-//             for (int i = 0; i < 10000000; i++) { __asm__("nop"); }        
-//         }
-//     }
-
-//     return 0;
     
 

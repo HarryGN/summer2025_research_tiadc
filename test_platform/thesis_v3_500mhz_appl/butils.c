@@ -2,6 +2,10 @@
  * Concise, table-driven UART command handler.
  */
 
+/*
+ * Original Author: (project team)
+ * Modified by: Haoran Guan — removed unused DMA_CTRL_BASE macro
+ */
 #include "butils.h"
 #include <string.h>
 #include <stdlib.h>
@@ -162,8 +166,6 @@ void handle_mem_cmd(char* line) {
         xil_printf("Command Success: Wrote 0x%08X to 0x%08X\r\n", data, addr);
     } else { ERR("Invalid option \"%s\" (use -r or -w)", option); }
 }
-
-#define DMA_CTRL_BASE XPAR_AXI_DMA_0_BASEADDR // Unused macro
 
 void handle_dma_dbg_cmd(char* line) {
     char option[4], addr_str[12], data_str[12];

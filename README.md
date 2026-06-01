@@ -83,5 +83,13 @@ The approach involves injecting a **reference dither signal** into each time-int
 
 This project was conducted as part of my summer research under **Prof. Xilin Liu** at the University of Toronto.  
 Special thanks to **Bowen Liu** for technical guidance and mentorship.  
+Original RTL framework by **Jingling Hou**.  
 
----
+### 🔧 Codebase Sanitization & Bug Fixes (May 2026)
+
+The testbench framework and software stack underwent a thorough code review and repair by **Haoran Guan**, including:
+
+- **P0 Critical Fixes**: Reset polarity deadlock in `tb.sv`, FSM state-machine hang in `accelector_wrapper.v`, incorrect register address in `ad9695_api.c`, duplicate variable declaration in `main.c`
+- **Code Hygiene**: Stripped 70+ lines of dead/commented-out code from `ethernet.c`; removed unused macros; excluded build artifacts from `.gitignore`; added `LEGACY_README.md` to deprecated `lwip_platform/` directory
+
+

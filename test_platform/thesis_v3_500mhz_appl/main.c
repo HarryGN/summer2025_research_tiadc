@@ -1,3 +1,7 @@
+/*
+ * Original Author: (project team)
+ * Modified by: Haoran Guan — removed duplicate UART instance declaration, cleaned up extern linkage
+ */
 #include "xuartps.h"
 #include "xspips.h"
 #include "xgpiops.h"
@@ -34,10 +38,6 @@ XUartPs_Config* uart_config;
 // DMA instance and config pointer
 XAxiDma dma_inst;
 XAxiDma_Config* dma_config;
-
-// UART instance and configuration pointer
-XUartPs uart_inst;
-XUartPs_Config* uart_config;
 
 // SPI instance and configuration pointer
 XSpiPs spi_inst;

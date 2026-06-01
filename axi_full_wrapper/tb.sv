@@ -1,3 +1,7 @@
+/*
+ * Original Author: Jingling Hou
+ * Modified by: Haoran Guan — added reset release timing and AXI4-Full BFM
+ */
 `timescale 1ns/1ps
 
 module tb ();
@@ -16,7 +20,8 @@ module tb ();
     initial begin
         m_axi_aclk <= 1'b0;
         m_axi_arestn = 1'b0;
-        #15;
+        #(clock_cycle * 5);           // hold reset for 5 clock cycles
+        m_axi_arestn = 1'b1;          // release reset
     end
 
     //DUT spec section

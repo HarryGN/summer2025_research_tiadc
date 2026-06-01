@@ -1,12 +1,12 @@
-/* ad9695_api.c
+/*
+ * Original Author: (based on ADI reference driver structure)
+ * Modified by: Haoran Guan — fixed super fine delay register address bug (0x0011 → 0x0111)
+ *
  * Unified implementation file for the AD9695 helper library.
  * This file is a verbatim concatenation of:
  *   • ad9695_api.c          – chip‑level helpers
  *   • ad9695_adc_api.c      – ADC‑path helpers
  *   • ad9695_jesd_api.c     – JESD‑link helpers
- * Only redundant #includes and decorative comments were trimmed; all
- * executable logic, constants, and variable names are **identical** to
- * the originals.
  */
 
 #include "ad9695_api.h"
@@ -134,7 +134,7 @@ void ad9695_adc_super_fine_delay(uint8_t super_fine_delay)
     if (super_fine_delay > 0x80) {
         xil_printf("ERROR: Super fine delay cannot exceed 0x80!\r\n");
     }
-    ad9695_write_register(&spi_inst, AD9695_CLK_FINE_DELAY_REG, super_fine_delay);
+    ad9695_write_register(&spi_inst, AD9695_CLK_SUPER_FINE_DELAY_REG, super_fine_delay);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -1,9 +1,10 @@
 `timescale  1ns/1ps
 /*
-Author: Jingling Hou
-
-Module Description: Read only AXI Full wrapper for the accelector module
-*/
+ * Original Author: Jingling Hou
+ * Modified by: Haoran Guan — fixed FSM deadlock in AXI write state machine
+ *
+ * Module Description: Read only AXI Full wrapper for the accelector module
+ */
 module accelector_wrapper #(
     // Base address of targeted slave
     parameter  C_M_TARGET_SLAVE_BASE_ADDR = 32'h0000_0000, //DDR base addr
@@ -174,10 +175,10 @@ module accelector_wrapper #(
                         read_index <= 0;
                         state_read <= READ_ADDR;
                     end
-                    else if (read_index == C_M_AXI_BURST_LEN)
+                    else if (read_index >= C_M_AXI_BURST_LEN - 1)
                     begin
                         state_read <= IDLE;
-                        //ERROR Rlast should be triggered before this clock cycle
+                        // ERROR: RLAST should have been asserted by now
                         ERROR <= 1'b1;
                     end
                     else begin
@@ -187,9 +188,10 @@ module accelector_wrapper #(
                     end
                 end
                 else begin
-                    state_read <= IDLE;
-                    //ERROR
-                    ERROR <= 1'b1;
+                    // No valid data this cycle – wait, do NOT treat as error.
+                    // AXI read data channel valid is allowed to be intermittent.
+                    axi_rready_reg <= 1'b1;
+                    state_read <= READ_DATA;
                 end
             end
 
